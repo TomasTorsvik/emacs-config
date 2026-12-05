@@ -228,6 +228,10 @@
   ;; Set Ollama as default provider
   (setq gptel-model 'llama3.2:latest))
 
+;; Keep more scrollback in vterm (default is 1000 lines; 100000 is the maximum)
+(after! vterm
+  (setq vterm-max-scrollback 10000))
+
 ;; Include support for claude-code (only where claude is available)
 ;; Prefer the claude-safe sandbox wrapper, fall back to plain claude
 (let ((claude-program
