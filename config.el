@@ -126,6 +126,13 @@
     "S" #'magit-stage-modified
     "z" #'magit-stash))
 
+;; evil-snipe's `s' takes priority over magit's stage key, so turn it off in
+;; magit buffers
+(after! evil-snipe
+  (add-to-list 'evil-snipe-disabled-modes 'magit-mode)
+  (add-hook 'magit-mode-hook #'turn-off-evil-snipe-mode)
+  (add-hook 'magit-mode-hook #'turn-off-evil-snipe-override-mode))
+
 ;; Enable ssh authentication
 ;; (with-eval-after-load 'doom-cli-env
 ;;   (add-to-list 'doom-env-allow "^SSH_"))
