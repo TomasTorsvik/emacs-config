@@ -247,6 +247,8 @@
                           (split-window (frame-root-window) nil 'right)
                         (selected-window))))
           (set-window-buffer window buffer)
+          ;; Dedicate the window so other commands don't replace the session
+          (set-window-dedicated-p window t)
           window))
       (setq claude-code-display-window-fn #'my/claude-code-display-buffer
             claude-code-program claude-program
