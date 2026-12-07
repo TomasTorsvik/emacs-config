@@ -119,6 +119,13 @@
   (transient-append-suffix 'magit-log "-D"
     '("=D" "Exclude tags" "--decorate-refs-exclude=refs/tags/*")))
 
+;; Make sure magit's stage and stash keys are not shadowed by evil bindings
+(after! evil-collection-magit
+  (evil-define-key* '(normal visual motion) magit-mode-map
+    "s" #'magit-stage
+    "S" #'magit-stage-modified
+    "z" #'magit-stash))
+
 ;; Enable ssh authentication
 ;; (with-eval-after-load 'doom-cli-env
 ;;   (add-to-list 'doom-env-allow "^SSH_"))
