@@ -114,6 +114,10 @@
 ;; Enable showing word count in modeline
 (setq doom-modeline-enable-word-count t)
 
+;; Remove hook that initializes evil-snipe
+(remove-hook! 'doom-first-input-hook #'evil-snipe-mode)
+
+
 ;; Add option in magit-log to use decorate without tags
 (with-eval-after-load 'magit
   (transient-append-suffix 'magit-log "-D"

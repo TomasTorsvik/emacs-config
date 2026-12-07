@@ -55,6 +55,9 @@
 ;; Disable packages that doom is testing for
 (package! nose :disable t)
 
+;; Disable evil-snipe
+(package! evil-snipe :disable t)
+
 
 ;; Enable spacemacs themes
 (package! spacemacs-theme)
